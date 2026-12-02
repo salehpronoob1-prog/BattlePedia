@@ -10,6 +10,7 @@ final class PediaPreferences {
     Size size=Size.MEDIUM;
     Size restore=Size.MEDIUM;
     boolean grid=true;
+    boolean missingArtifactsOnly=false;
     SearchIndex.Sort sort=SearchIndex.Sort.RELEVANCE;
     int animation=1; // 0 off, 1 normal, 2 fast, 3 slow
     void load(){
@@ -19,6 +20,7 @@ final class PediaPreferences {
             size=Size.valueOf(p.getProperty("size","MEDIUM"));
             restore=Size.valueOf(p.getProperty("restore","MEDIUM"));
             grid=Boolean.parseBoolean(p.getProperty("grid","true"));
+            missingArtifactsOnly=Boolean.parseBoolean(p.getProperty("missingArtifactsOnly","false"));
             sort=SearchIndex.Sort.valueOf(p.getProperty("sort","RELEVANCE"));
             animation=Math.clamp(Integer.parseInt(p.getProperty("animation","1")),0,3);
         }catch(Exception ignored){}
@@ -26,7 +28,9 @@ final class PediaPreferences {
     void save(){
         Properties p=new Properties();
         p.setProperty("size",size.name());p.setProperty("restore",restore.name());
-        p.setProperty("grid",Boolean.toString(grid));p.setProperty("sort",sort.name());
+        p.setProperty("grid",Boolean.toString(grid));
+        p.setProperty("missingArtifactsOnly",Boolean.toString(missingArtifactsOnly));
+        p.setProperty("sort",sort.name());
         p.setProperty("animation",Integer.toString(animation));
         try{
             Files.createDirectories(CatalogStore.dir());
