@@ -258,7 +258,16 @@ final class PediaRenderer {
         PediaChrome.pixelFrame(ctx,x,y,w,h,0xF014132C,0xFF6D4F9C,false);
         int modeW=Math.min(55,(w-20)/3),sortW=Math.min(102,w-modeW-19);
         action(s,ctx,x+7,y+5,modeW,18,s.prefs.grid?"Grid":"Details",s::toggleGrid,mx,my,false,false);
-        action(s,ctx,x+11+modeW,y+5,sortW,18,s.prefs.sort.name(),s::cycleSort,mx,my,false,false);
+        if(s.section.equals("Artifacts")){
+            sortW=Math.min(80,w-modeW-90);
+            int filterX=x+14+modeW+sortW;
+            int filterW=Math.max(48,x+w-7-filterX);
+            action(s,ctx,x+11+modeW,y+5,sortW,18,s.prefs.sort.name(),s::cycleSort,mx,my,false,false);
+            action(s,ctx,filterX,y+5,filterW,18,s.prefs.missingArtifactsOnly?"Missing: ON":"Missing: OFF",
+                s::toggleMissingArtifacts,mx,my,s.prefs.missingArtifactsOnly,false);
+        }else{
+            action(s,ctx,x+11+modeW,y+5,sortW,18,s.prefs.sort.name(),s::cycleSort,mx,my,false,false);
+        }
         PediaChrome.div(ctx,x+7,y+27,w-14);
         boolean grid=s.prefs.grid;
         int cols=Math.max(1,Math.min(grid?12:5,(w-12)/(grid?72:150))),gap=4;
