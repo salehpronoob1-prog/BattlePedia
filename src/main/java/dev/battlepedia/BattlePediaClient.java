@@ -21,6 +21,7 @@ public final class BattlePediaClient implements ClientModInitializer {
       "key.battlepedia.open",GLFW.GLFW_KEY_B,
       new KeyBinding.Category(Identifier.of("battlepedia","general"))));
     ClientTickEvents.END_CLIENT_TICK.register(client->{
+      ArtifactBagTracker.scan(client);
       while(openKey.wasPressed()) client.setScreen(new BattlePediaScreen());
       // Screen keyboard events often suppress regular keybind state. Poll only
       // while a container GUI is open, with explicit one-press capture.
