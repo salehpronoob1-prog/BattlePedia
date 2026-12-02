@@ -74,7 +74,7 @@ final class ArtifactBagTracker {
 
     private static void save() {
         Properties properties = new Properties();
-        properties.setProperty("owned", String.join("\\n", OWNED));
+        properties.setProperty("owned", String.join("\n", OWNED));
         try {
             Files.createDirectories(CatalogStore.dir());
             try (var writer = Files.newBufferedWriter(CatalogStore.dir().resolve("artifact-bag.properties"))) {
