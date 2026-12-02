@@ -85,6 +85,10 @@ public final class BattlePediaScreen extends Screen {
     }
     void toggleMaximized(){setSize(maximized?prefs.restore:PediaPreferences.Size.MAXIMIZED);}
     void toggleGrid(){prefs.grid=!prefs.grid;prefs.save();resetBrowser();animate();}
+    void toggleMissingArtifacts(){
+        prefs.missingArtifactsOnly=!prefs.missingArtifactsOnly;
+        prefs.save();invalidate();resetBrowser();animate();
+    }
     void cycleSort(){
         var options=SearchIndex.Sort.values();
         prefs.sort=options[(prefs.sort.ordinal()+1)%options.length];
@@ -151,6 +155,8 @@ public final class BattlePediaScreen extends Screen {
     List<CatalogEntry> browserEntries(){
         SearchIndex i=index();
         if(results==null)results=i.search(section,query,prefs.sort,favorites::has);
+        if(section.equals("Artifacts")&&prefs.missingArtifactsOnly)
+            return results.stream().filter(entry->!ArtifactBagTracker.owns(entry)).toList();
         return results;
     }
     int sectionCount(String category){return index().count(category);}
